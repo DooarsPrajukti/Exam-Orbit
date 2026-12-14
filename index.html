@@ -1,0 +1,568 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Exam-Orbit — Personal Exam Tracker &amp; Encrypted Credentials Vault</title>
+  <meta
+    name="description"
+    content="Private, single-user application for tracking competitive and government examinations, deadlines, shifts, answer keys, scores, and results, paired with a browser-encrypted AES-256-GCM Credentials Vault."
+  />
+  <meta property="og:title" content="Exam-Orbit — Personal Exam Tracker" />
+  <meta
+    property="og:description"
+    content="Track government & competitive exams, deadlines, admit cards, and results with a zero-knowledge browser-encrypted Credentials Vault."
+  />
+  <meta property="og:type" content="website" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%2338bdf8'/%3E%3Cstop offset='100%25' stop-color='%236366f1'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='%230b1220'/%3E%3Ccircle cx='32' cy='32' r='18' fill='none' stroke='url(%23g)' stroke-width='4'/%3E%3Cellipse cx='32' cy='32' rx='24' ry='10' transform='rotate(-25 32 32)' fill='none' stroke='%2310b981' stroke-width='3'/%3E%3Ccircle cx='32' cy='32' r='5' fill='%2338bdf8'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="bg-glow" aria-hidden="true"></div>
+
+  <!-- Navigation -->
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a href="#top" class="brand" aria-label="Exam-Orbit Home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 32 32" width="28" height="28" fill="none">
+            <circle cx="16" cy="16" r="9" stroke="currentColor" stroke-width="2.2" />
+            <ellipse cx="16" cy="16" rx="13" ry="5.5" transform="rotate(-24 16 16)" stroke="#10b981" stroke-width="2" />
+            <circle cx="16" cy="16" r="2.8" fill="#38bdf8" />
+          </svg>
+        </span>
+        <span class="brand-text">
+          <strong>Exam-Orbit</strong>
+          <small>Personal Exam Tracker</small>
+        </span>
+      </a>
+
+      <nav class="nav-links" aria-label="Primary navigation">
+        <a href="#features">Features</a>
+        <a href="#vault">Security &amp; Vault</a>
+        <a href="#tech">Tech Stack</a>
+        <a href="#download">Download</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button
+          id="themeToggle"
+          class="icon-btn"
+          type="button"
+          aria-label="Toggle color theme"
+          title="Toggle Light / Dark theme"
+        >
+          <svg class="icon-sun" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="4" />
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41" />
+          </svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
+          </svg>
+        </button>
+        <a
+          id="navGithubLink"
+          class="btn btn-ghost btn-sm"
+          href="https://github.com/DooarsPrajukti/Exam-Orbit"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          GitHub
+        </a>
+        <a href="#download" class="btn btn-primary btn-sm">Download</a>
+      </div>
+
+      <button
+        id="mobileMenuBtn"
+        class="mobile-menu-btn"
+        type="button"
+        aria-label="Open menu"
+        aria-expanded="false"
+      >
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M4 6h16M4 12h16M4 18h16" />
+        </svg>
+      </button>
+    </div>
+
+    <div id="mobileNav" class="mobile-nav" hidden>
+      <a href="#features">Features</a>
+      <a href="#vault">Security &amp; Vault</a>
+      <a href="#tech">Tech Stack</a>
+      <a href="#download">Download</a>
+      <a id="mobileGithubLink" href="https://github.com/DooarsPrajukti/Exam-Orbit" target="_blank" rel="noopener noreferrer">GitHub Repository</a>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Hero Section -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <div class="pill-row">
+            <span class="release-pill" id="heroVersionBadge">
+              <span class="dot"></span>
+              <span id="heroVersionText">Checking latest release...</span>
+            </span>
+            <span class="pill-tag">Single-User &amp; Private</span>
+          </div>
+
+          <h1>
+            Track every exam, deadline &amp; result — with a
+            <span class="gradient-text">zero-knowledge vault</span>.
+          </h1>
+
+          <p class="hero-lead">
+            <strong>Exam-Orbit (Personal Exam Tracker)</strong> is a private, single-user application built for competitive and government exam aspirants. Manage application deadlines, exam dates, shifts, admit card PDFs, answer keys, and scores alongside an independent browser-encrypted <strong>Credentials Vault</strong>.
+          </p>
+
+          <div class="hero-cta">
+            <a id="heroPrimaryDownload" href="#download" class="btn btn-primary btn-lg">
+              <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                <polyline points="7 10 12 15 17 10" />
+                <line x1="12" y1="15" x2="12" y2="3" />
+              </svg>
+              <span id="heroDownloadLabel">Download Latest Release</span>
+            </a>
+            <a href="#features" class="btn btn-outline btn-lg">Explore Features</a>
+          </div>
+
+          <div class="hero-meta">
+            <span>
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+              </svg>
+              AES-256-GCM + PBKDF2 (310k)
+            </span>
+            <span>
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2">
+                <rect x="3" y="4" width="18" height="18" rx="2" />
+                <line x1="16" y1="2" x2="16" y2="6" />
+                <line x1="8" y1="2" x2="8" y2="6" />
+                <line x1="3" y1="10" x2="21" y2="10" />
+              </svg>
+              7-Day &amp; 30-Day Event Windows
+            </span>
+            <span>
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+                <polyline points="14 2 14 8 20 8" />
+              </svg>
+              Safe CSV &amp; Encrypted JSON Backup
+            </span>
+          </div>
+        </div>
+
+        <!-- Interactive Preview Card -->
+        <div class="hero-preview" aria-label="Interactive feature preview">
+          <div class="preview-window">
+            <div class="preview-topbar">
+              <div class="window-dots" aria-hidden="true">
+                <span></span><span></span><span></span>
+              </div>
+              <div class="preview-tabs" role="tablist" aria-label="Preview modes">
+                <button class="preview-tab active" role="tab" aria-selected="true" data-preview="dashboard">Dashboard KPIs</button>
+                <button class="preview-tab" role="tab" aria-selected="false" data-preview="tracker">Exam Tracker</button>
+                <button class="preview-tab" role="tab" aria-selected="false" data-preview="vault">Credentials Vault</button>
+              </div>
+            </div>
+
+            <!-- Panel 1: Dashboard -->
+            <div class="preview-panel active" id="panel-dashboard">
+              <div class="preview-panel-head">
+                <div>
+                  <span class="preview-eyebrow">Live Database Metrics</span>
+                  <h3>9 Real-Time Examination KPIs</h3>
+                </div>
+                <span class="badge-live">Owner Session</span>
+              </div>
+
+              <div class="kpi-grid">
+                <div class="kpi-card"><span>Total Exams</span><strong>17</strong></div>
+                <div class="kpi-card accent-blue"><span>Applied</span><strong>11</strong></div>
+                <div class="kpi-card"><span>Not Applied</span><strong>6</strong></div>
+                <div class="kpi-card accent-cyan"><span>Upcoming</span><strong>5</strong></div>
+                <div class="kpi-card accent-amber"><span>Deadlines</span><strong>3</strong></div>
+                <div class="kpi-card"><span>Tentative</span><strong>2</strong></div>
+                <div class="kpi-card"><span>Completed</span><strong>4</strong></div>
+                <div class="kpi-card accent-purple"><span>Results Awaited</span><strong>2</strong></div>
+                <div class="kpi-card accent-green"><span>Results Declared</span><strong>2</strong></div>
+              </div>
+
+              <div class="timeline-box">
+                <div class="timeline-head">
+                  <span>Upcoming 7-Day &amp; 30-Day Events</span>
+                  <span class="muted">Important Deadlines</span>
+                </div>
+                <ul class="timeline-list">
+                  <li><span class="tag tag-warn">3d left</span> Form Submission Deadline — Combined Graduate Level</li>
+                  <li><span class="tag tag-info">12d</span> Tier-I Exam · Shift 2 · Admit Card PDF Attached</li>
+                  <li><span class="tag tag-ok">Declared</span> Answer Key &amp; Score Recorded</li>
+                </ul>
+              </div>
+            </div>
+
+            <!-- Panel 2: Exam Tracker -->
+            <div class="preview-panel" id="panel-tracker" hidden>
+              <div class="preview-panel-head">
+                <div>
+                  <span class="preview-eyebrow">Full CRUD · UUID Primary Keys</span>
+                  <h3>Search, Filter, PDF &amp; CSV Export</h3>
+                </div>
+                <span class="badge-live">%PDF- 5 MB Cap</span>
+              </div>
+
+              <div class="mock-toolbar">
+                <span class="mock-search">Search exam name, department, reg no, year...</span>
+                <span class="mock-chip">CSV Safe Export</span>
+              </div>
+
+              <div class="mock-table">
+                <div class="mock-row mock-header">
+                  <span>Examination</span>
+                  <span>Reg. No</span>
+                  <span>Status</span>
+                  <span>Doc</span>
+                </div>
+                <div class="mock-row">
+                  <span>SSC CGL 2026</span>
+                  <code>REG-849201</code>
+                  <span class="tag tag-info">Applied</span>
+                  <span class="tag tag-ok">PDF</span>
+                </div>
+                <div class="mock-row">
+                  <span>RRB NTPC Graduate</span>
+                  <code>REG-331044</code>
+                  <span class="tag tag-warn">Deadline</span>
+                  <span class="tag tag-ok">PDF</span>
+                </div>
+                <div class="mock-row">
+                  <span>WBCS Prelims</span>
+                  <code>REG-119075</code>
+                  <span class="tag tag-ok">Completed</span>
+                  <span class="tag tag-ok">Key</span>
+                </div>
+              </div>
+              <p class="preview-note">
+                CSV exports apply formula-injection neutralization; PDF uploads verify <code>%PDF-</code> magic bytes and enforce a 5 MB cap.
+              </p>
+            </div>
+
+            <!-- Panel 3: Credentials Vault -->
+            <div class="preview-panel" id="panel-vault" hidden>
+              <div class="preview-panel-head">
+                <div>
+                  <span class="preview-eyebrow">Web Crypto API · Ciphertext-Only DB</span>
+                  <h3>Separate Encrypted Vault</h3>
+                </div>
+                <span class="badge-live">Auto-Lock Ready</span>
+              </div>
+
+              <div class="vault-flow">
+                <div class="vault-step">
+                  <small>1. Master Password</small>
+                  <strong>Independent from App Login</strong>
+                </div>
+                <div class="vault-arrow" aria-hidden="true">→</div>
+                <div class="vault-step">
+                  <small>2. Key Derivation</small>
+                  <strong>PBKDF2-HMAC-SHA-256 (310,000)</strong>
+                </div>
+                <div class="vault-arrow" aria-hidden="true">→</div>
+                <div class="vault-step">
+                  <small>3. Browser Encryption</small>
+                  <strong>AES-256-GCM (16B Salt, 12B IV)</strong>
+                </div>
+              </div>
+
+              <div class="vault-record">
+                <div>
+                  <strong>SSC Candidate Portal</strong>
+                  <small>Client-side search · Copy ID / Password · Show/Hide</small>
+                </div>
+                <div class="vault-actions-demo">
+                  <span class="mock-chip">Copy ID</span>
+                  <span class="mock-chip">Copy Pass</span>
+                  <span class="mock-chip warn">Lock</span>
+                </div>
+              </div>
+              <p class="preview-note">
+                Only ciphertext is stored in SQLite. Losing your Vault Master Password makes stored credentials permanently unrecoverable.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Key Features Section -->
+    <section id="features" class="section">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-eyebrow">Everything Built In</span>
+          <h2>Key Features</h2>
+          <p>
+            Designed from the ground up for single-user privacy, accurate exam lifecycle tracking, and zero-plaintext credential storage.
+          </p>
+        </div>
+
+        <div class="features-grid">
+          <article class="feature-card">
+            <div class="feature-icon icon-blue" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2">
+                <rect x="3" y="11" width="18" height="11" rx="2" />
+                <path d="M7 11V7a5 5 0 0 1 10 0v4" />
+              </svg>
+            </div>
+            <h3>Owner-Only Authentication</h3>
+            <p>
+              Django session authentication with CSRF protection, private <code>@login_required</code> routes, strict object-level ownership checks, and public registration completely disabled.
+            </p>
+          </article>
+
+          <article class="feature-card">
+            <div class="feature-icon icon-cyan" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M3 3v18h18" />
+                <rect x="7" y="10" width="3" height="7" />
+                <rect x="12" y="6" width="3" height="11" />
+                <rect x="17" y="13" width="3" height="4" />
+              </svg>
+            </div>
+            <h3>Live KPI Dashboard</h3>
+            <p>
+              Real-time database-calculated KPIs across 9 categories (Total, Applied, Not Applied, Upcoming Exams &amp; Deadlines, Tentative, Completed, Results Awaited &amp; Declared), plus 7-Day &amp; 30-Day event windows.
+            </p>
+          </article>
+
+          <article class="feature-card">
+            <div class="feature-icon icon-emerald" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M9 11l3 3L22 4" />
+                <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11" />
+              </svg>
+            </div>
+            <h3>Full Exam Tracker</h3>
+            <p>
+              Complete CRUD using immutable UUID primary keys. Search by exam name, department, registration number, or year; apply multi-criteria filters &amp; sorting; upload validated PDFs (<code>%PDF-</code> signature, 5 MB cap); and export formula-safe CSVs.
+            </p>
+          </article>
+
+          <article class="feature-card">
+            <div class="feature-icon icon-purple" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+                <path d="M9 12l2 2 4-4" />
+              </svg>
+            </div>
+            <h3>Encrypted Credentials Vault</h3>
+            <p>
+              Protected by an independent Master Password using browser-side <strong>AES-256-GCM</strong> and <strong>PBKDF2-HMAC-SHA-256</strong> (310,000 iterations, random 16-byte salt &amp; 12-byte IV per record). Includes client-side search, Show/Hide, Copy ID/Password, manual lock, and auto-lock.
+            </p>
+          </article>
+
+          <article class="feature-card">
+            <div class="feature-icon icon-amber" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                <polyline points="17 8 12 3 7 8" />
+                <line x1="12" y1="3" x2="12" y2="15" />
+              </svg>
+            </div>
+            <h3>Excel Import &amp; Backup</h3>
+            <p>
+              Idempotent import commands (<code>import_excel</code>, <code>import_baseline_exams</code> for 17 baseline records) that exclude login/credential rows, paired with CSV export and encrypted Vault JSON backup/restore.
+            </p>
+          </article>
+
+          <article class="feature-card">
+            <div class="feature-icon icon-rose" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2">
+                <circle cx="12" cy="12" r="10" />
+                <line x1="12" y1="8" x2="12" y2="12" />
+                <line x1="12" y1="16" x2="12.01" y2="16" />
+              </svg>
+            </div>
+            <h3>Deadline &amp; Result Tracking</h3>
+            <p>
+              Keep every stage organized from notification release to final result: application deadlines, exam dates, shifts, answer keys, raw/normalized scores, and important upcoming deadlines.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Security & Vault Deep Dive -->
+    <section id="vault" class="section section-alt">
+      <div class="container security-grid">
+        <div class="security-copy">
+          <span class="section-eyebrow">Security Architecture</span>
+          <h2>Browser-Side Encryption Before Anything Touches Storage</h2>
+          <p>
+            Unlike typical trackers that store portal passwords in plain text or server-reversible fields, Exam-Orbit separates your examination records from your portal credentials.
+          </p>
+          <ul class="check-list">
+            <li>
+              <strong>Independent Master Password:</strong> Even an unlocked app session cannot read your Vault without your Vault Master Password.
+            </li>
+            <li>
+              <strong>Per-Record Cryptographic Isolation:</strong> Every vault entry uses a unique random 16-byte salt and 12-byte initialization vector (IV).
+            </li>
+            <li>
+              <strong>Ciphertext-Only Database:</strong> SQLite stores only encrypted ciphertext; decryption happens strictly inside your browser via the Web Crypto API.
+            </li>
+            <li>
+              <strong>Configurable Inactivity Auto-Lock:</strong> Automatically locks the vault after idle time, alongside instant manual lock.
+            </li>
+          </ul>
+
+          <div class="notice-box" role="note">
+            <strong>Security Notice:</strong> This is a personal tracking application, not an independently audited or certified enterprise password manager. Losing your Vault Master Password makes encrypted credentials permanently unrecoverable.
+          </div>
+        </div>
+
+        <div class="crypto-card">
+          <h3>Cryptographic &amp; Validation Spec</h3>
+          <dl class="spec-list">
+            <div>
+              <dt>Symmetric Cipher</dt>
+              <dd><code>AES-256-GCM</code> (Web Crypto API)</dd>
+            </div>
+            <div>
+              <dt>Key Derivation</dt>
+              <dd><code>PBKDF2-HMAC-SHA-256</code> · 310,000 iterations</dd>
+            </div>
+            <div>
+              <dt>Per-Record Randomness</dt>
+              <dd>16-byte Salt + 12-byte IV</dd>
+            </div>
+            <div>
+              <dt>Database Storage</dt>
+              <dd>Ciphertext-only SQLite / PostgreSQL</dd>
+            </div>
+            <div>
+              <dt>PDF Upload Guard</dt>
+              <dd><code>%PDF-</code> signature check + 5 MB max</dd>
+            </div>
+            <div>
+              <dt>CSV Export Guard</dt>
+              <dd>Formula-injection neutralization</dd>
+            </div>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <!-- Tech Stack Section -->
+    <section id="tech" class="section">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-eyebrow">Built With Proven Standards</span>
+          <h2>Technology Stack</h2>
+          <p>Lightweight, self-contained, and engineered around mature Python and Web platform standards.</p>
+        </div>
+
+        <div class="tech-pills">
+          <div class="tech-pill"><span>Backend</span><strong>Python + Django 5.2</strong></div>
+          <div class="tech-pill"><span>Database</span><strong>SQLite / PostgreSQL</strong></div>
+          <div class="tech-pill"><span>Frontend</span><strong>HTML5 · CSS3 · Vanilla JS</strong></div>
+          <div class="tech-pill"><span>Cryptography</span><strong>Web Crypto API</strong></div>
+          <div class="tech-pill"><span>Primary Keys</span><strong>Immutable UUIDs</strong></div>
+          <div class="tech-pill"><span>License</span><strong>MIT License</strong></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Download Section (Dynamic GitHub Releases) -->
+    <section id="download" class="section section-alt">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-eyebrow">Always Up To Date</span>
+          <h2>Download Exam-Orbit</h2>
+          <p>
+            Automatically pulls the latest release directly from GitHub Releases — no broken version links when new updates ship.
+          </p>
+        </div>
+
+        <div class="download-card">
+          <div class="download-header">
+            <div>
+              <div class="release-title-row">
+                <h3 id="releaseTitle">Latest Release</h3>
+                <span class="version-badge" id="releaseTagBadge">Loading...</span>
+              </div>
+              <p class="release-meta" id="releaseMeta">Fetching release metadata from GitHub...</p>
+            </div>
+
+            <a
+              id="allReleasesLink"
+              class="btn btn-outline btn-sm"
+              href="https://github.com/DooarsPrajukti/Exam-Orbit/releases"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              All Releases on GitHub ↗
+            </a>
+          </div>
+
+          <!-- Dynamic Asset Buttons -->
+          <div id="assetsContainer" class="assets-grid">
+            <div class="asset-skeleton">Loading downloadable files from GitHub Releases...</div>
+          </div>
+
+          <!-- Release Notes -->
+          <details id="releaseNotesBox" class="release-notes">
+            <summary>View Release Notes</summary>
+            <div id="releaseNotesContent" class="release-notes-body"></div>
+          </details>
+
+          <!-- Developer Quick Start (Collapsible) -->
+          <details class="release-notes">
+            <summary>Developer Quick Start (Run from Source)</summary>
+            <div class="quickstart-code">
+              <pre><code># 1. Configure environment
+cp .env.example .env   # Set DJANGO_DEBUG=True &amp; strong DJANGO_SECRET_KEY
+
+# 2. Install dependencies &amp; migrate
+pip install -r requirements.txt
+python manage.py migrate
+
+# 3. Create single owner account
+python manage.py init_owner --superuser
+
+# 4. Optional: import 17 baseline exam records
+python manage.py import_baseline_exams
+
+# 5. Start server
+python manage.py runserver</code></pre>
+            </div>
+          </details>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <strong>Exam-Orbit</strong> · Personal Exam Tracker
+        <p class="footer-sub">Copyright © 2026 Dooars Technology · Released under the MIT License.</p>
+      </div>
+      <div class="footer-links">
+        <a id="footerRepoLink" href="https://github.com/DooarsPrajukti/Exam-Orbit" target="_blank" rel="noopener noreferrer">Repository</a>
+        <a id="footerReleasesLink" href="https://github.com/DooarsPrajukti/Exam-Orbit/releases/latest" target="_blank" rel="noopener noreferrer">Latest Release</a>
+        <a href="LICENSE" target="_blank" rel="noopener noreferrer">MIT License</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
