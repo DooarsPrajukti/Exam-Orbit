@@ -1,21 +1,22 @@
 /**
- * Exam-Orbit GitHub Pages configuration
- * Update `owner` and `repo` if your GitHub Releases are hosted in a different repository.
+ * ExamOrbit — Permanent Latest Release Resolver
+ * Derived from https://github.com/DooarsPrajukti/Exam-Orbit/releases/tag/V1.0.2
+ * Uses GitHub's version-independent `releases/latest` endpoints so future versions
+ * (v1.0.3, v1.1.0, etc.) work automatically without updating links.
+ * Source repository links are intentionally omitted from the public UI.
  */
-const GITHUB_CONFIG = {
+const RELEASE_CONFIG = {
   owner: "DooarsPrajukti",
   repo: "Exam-Orbit",
-  fallbackVersionLabel: "v1.0.0",
+  fallbackVersionLabel: "V1.0.2",
 };
 
-const REPO_URL = `https://github.com/${GITHUB_CONFIG.owner}/${GITHUB_CONFIG.repo}`;
-const RELEASES_URL = `${REPO_URL}/releases`;
-const LATEST_RELEASE_PAGE = `${REPO_URL}/releases/latest`;
-const LATEST_RELEASE_API = `https://api.github.com/repos/${GITHUB_CONFIG.owner}/${GITHUB_CONFIG.repo}/releases/latest`;
-const ALL_RELEASES_API = `https://api.github.com/repos/${GITHUB_CONFIG.owner}/${GITHUB_CONFIG.repo}/releases?per_page=1`;
+const LATEST_RELEASE_API = `https://api.github.com/repos/${RELEASE_CONFIG.owner}/${RELEASE_CONFIG.repo}/releases/latest`;
+const ALL_RELEASES_API = `https://api.github.com/repos/${RELEASE_CONFIG.owner}/${RELEASE_CONFIG.repo}/releases?per_page=1`;
+const LATEST_RELEASE_DOWNLOAD_PAGE = `https://github.com/${RELEASE_CONFIG.owner}/${RELEASE_CONFIG.repo}/releases/latest`;
 
 function formatBytes(bytes) {
-  if (!Number.isFinite(bytes) || bytes <= 0) return "Size unknown";
+  if (!Number.isFinite(bytes) || bytes <= 0) return "Installer package";
   const units = ["B", "KB", "MB", "GB"];
   const idx = Math.min(Math.floor(Math.log(bytes) / Math.log(1024)), units.length - 1);
   const value = bytes / 1024 ** idx;
@@ -33,9 +34,17 @@ function formatDate(isoString) {
   });
 }
 
+function filterDownloadableAssets(assets) {
+  if (!Array.isArray(assets)) return [];
+  return assets.filter((asset) => {
+    const name = String(asset.name || "").toLowerCase();
+    return name && !name.endsWith(".blockmap") && !name.endsWith(".yml") && !name.endsWith(".yaml");
+  });
+}
+
 function pickPrimaryAsset(assets) {
   if (!Array.isArray(assets) || assets.length === 0) return null;
-  const preferredExt = [".exe", ".msi", ".dmg", ".appimage", ".deb", ".zip", ".tar.gz"];
+  const preferredExt = [".exe", ".msi", ".zip", ".dmg", ".appimage", ".deb", ".tar.gz"];
   for (const ext of preferredExt) {
     const match = assets.find((asset) =>
       String(asset.name || "").toLowerCase().endsWith(ext)
@@ -43,20 +52,6 @@ function pickPrimaryAsset(assets) {
     if (match) return match;
   }
   return assets[0];
-}
-
-function syncRepoLinks() {
-  const linkMap = [
-    ["navGithubLink", REPO_URL],
-    ["mobileGithubLink", REPO_URL],
-    ["footerRepoLink", REPO_URL],
-    ["allReleasesLink", RELEASES_URL],
-    ["footerReleasesLink", LATEST_RELEASE_PAGE],
-  ];
-  for (const [id, href] of linkMap) {
-    const el = document.getElementById(id);
-    if (el) el.href = href;
-  }
 }
 
 function initThemeToggle() {
@@ -132,7 +127,7 @@ function createFallbackAssetCard(message) {
   info.className = "asset-info";
 
   const title = document.createElement("strong");
-  title.textContent = "Download from GitHub Releases";
+  title.textContent = "ExamOrbit Windows Installer (Latest Version)";
 
   const sub = document.createElement("span");
   sub.textContent = message;
@@ -141,10 +136,10 @@ function createFallbackAssetCard(message) {
 
   const btn = document.createElement("a");
   btn.className = "btn btn-primary btn-sm";
-  btn.href = LATEST_RELEASE_PAGE;
+  btn.href = LATEST_RELEASE_DOWNLOAD_PAGE;
   btn.target = "_blank";
   btn.rel = "noopener noreferrer";
-  btn.textContent = "Open Latest Release ↗";
+  btn.textContent = "Download Latest Release";
 
   wrapper.append(info, btn);
   return wrapper;
@@ -161,12 +156,12 @@ function renderRelease(release) {
   const releaseNotesBox = document.getElementById("releaseNotesBox");
   const releaseNotesContent = document.getElementById("releaseNotesContent");
 
-  const tag = release.tag_name || GITHUB_CONFIG.fallbackVersionLabel;
-  const title = release.name && release.name.trim() ? release.name.trim() : `Exam-Orbit ${tag}`;
+  const tag = release.tag_name || RELEASE_CONFIG.fallbackVersionLabel;
+  const title = release.name && release.name.trim() ? release.name.trim() : `ExamOrbit ${tag}`;
   const published = formatDate(release.published_at);
 
   if (heroVersionText) {
-    heroVersionText.textContent = `Latest Release: ${tag}`;
+    heroVersionText.textContent = `Latest Version: ${tag}`;
   }
   if (releaseTitle) {
     releaseTitle.textContent = title;
@@ -176,17 +171,21 @@ function renderRelease(release) {
   }
   if (releaseMeta) {
     releaseMeta.textContent = published
-      ? `Published on ${published} · Directly synced from GitHub Releases`
-      : "Directly synced from GitHub Releases";
+      ? `Published on ${published} · Automatic latest-version link`
+      : "Automatic latest-version installer link";
   }
 
-  const assets = Array.isArray(release.assets) ? release.assets : [];
+  const assets = filterDownloadableAssets(release.assets);
   const primary = pickPrimaryAsset(assets);
 
   if (primary && heroPrimaryDownload && heroDownloadLabel) {
     heroPrimaryDownload.href = primary.browser_download_url;
     heroPrimaryDownload.setAttribute("rel", "noopener noreferrer");
     heroDownloadLabel.textContent = `Download ${tag} (${formatBytes(primary.size)})`;
+  } else if (heroPrimaryDownload) {
+    heroPrimaryDownload.href = LATEST_RELEASE_DOWNLOAD_PAGE;
+    heroPrimaryDownload.setAttribute("target", "_blank");
+    heroPrimaryDownload.setAttribute("rel", "noopener noreferrer");
   }
 
   if (assetsContainer) {
@@ -222,9 +221,7 @@ function renderRelease(release) {
       });
     } else {
       assetsContainer.appendChild(
-        createFallbackAssetCard(
-          "Release found — view attached source archives or packages directly on GitHub."
-        )
+        createFallbackAssetCard("Direct installer link for the latest published version.")
       );
     }
   }
@@ -242,13 +239,19 @@ function renderRelease(release) {
 
 function renderReleaseFallback(reason) {
   const heroVersionText = document.getElementById("heroVersionText");
+  const heroPrimaryDownload = document.getElementById("heroPrimaryDownload");
   const releaseTagBadge = document.getElementById("releaseTagBadge");
   const releaseMeta = document.getElementById("releaseMeta");
   const assetsContainer = document.getElementById("assetsContainer");
   const releaseNotesBox = document.getElementById("releaseNotesBox");
 
   if (heroVersionText) {
-    heroVersionText.textContent = `Build ${GITHUB_CONFIG.fallbackVersionLabel}`;
+    heroVersionText.textContent = `Latest: ${RELEASE_CONFIG.fallbackVersionLabel}`;
+  }
+  if (heroPrimaryDownload) {
+    heroPrimaryDownload.href = LATEST_RELEASE_DOWNLOAD_PAGE;
+    heroPrimaryDownload.setAttribute("target", "_blank");
+    heroPrimaryDownload.setAttribute("rel", "noopener noreferrer");
   }
   if (releaseTagBadge) {
     releaseTagBadge.textContent = "Latest";
@@ -259,9 +262,7 @@ function renderReleaseFallback(reason) {
   if (assetsContainer) {
     assetsContainer.innerHTML = "";
     assetsContainer.appendChild(
-      createFallbackAssetCard(
-        "Always redirects to the newest published version on GitHub."
-      )
+      createFallbackAssetCard("Always redirects directly to the newest published release.")
     );
   }
   if (releaseNotesBox) {
@@ -271,7 +272,7 @@ function renderReleaseFallback(reason) {
 
 async function loadLatestRelease() {
   try {
-    let response = await fetch(LATEST_RELEASE_API, {
+    const response = await fetch(LATEST_RELEASE_API, {
       headers: { Accept: "application/vnd.github+json" },
     });
 
@@ -286,24 +287,23 @@ async function loadLatestRelease() {
           return;
         }
       }
-      renderReleaseFallback("Visit GitHub Releases to download the latest published build.");
+      renderReleaseFallback("Click below to download the latest published installer.");
       return;
     }
 
     if (!response.ok) {
-      renderReleaseFallback("GitHub API temporarily unavailable — use the direct Releases link below.");
+      renderReleaseFallback("Click below to download the latest published installer.");
       return;
     }
 
     const release = await response.json();
     renderRelease(release);
   } catch {
-    renderReleaseFallback("Open GitHub Releases directly to download the latest version.");
+    renderReleaseFallback("Click below to download the latest published installer.");
   }
 }
 
 document.addEventListener("DOMContentLoaded", () => {
-  syncRepoLinks();
   initThemeToggle();
   initMobileMenu();
   initPreviewTabs();
